@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Original Muse™ | Official Site</title>
+<link rel="icon" href="images/logo-emerald.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Archivo:wdth,wght@62..125,400..900&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Editorial fashion-house layout (stark, image-led, wide caps) in The Original Muse palette */
+:root{--ink:#0b1d15;--em:#0f2e22;--emh:#164430;--gold:#c9a45c;--goldl:#e3c88f;--tile:#f3efe7;--line:#0b1d15;--mute:#5d625c;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 14px/1.55 Archivo,Helvetica,Arial,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+.X{font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.caps{text-transform:uppercase;font-weight:600;letter-spacing:.02em}
+.pad{padding-inline:clamp(14px,1.6vw,24px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;background:var(--em);color:#fff;border:1.5px solid var(--em);border-radius:4px;font-stretch:115%;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:#fff;color:var(--em)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn.gold:hover{background:transparent;color:var(--gold)}
+.btn.line{background:transparent;color:var(--em)}.btn.line:hover{background:var(--em);color:#fff}
+.btn.full{width:100%}
+.u{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ico{width:20px;height:20px;flex:none}
+/* image placeholder */
+.ph{position:relative;margin:0;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#1f5a40,transparent 60%),linear-gradient(150deg,#164430,#081a13);display:grid;place-items:center;color:rgba(239,224,196,.55)}
+.ph>span{position:relative;font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;padding:14px;text-align:center}
+.ph.satin{background:linear-gradient(115deg,#bfa27a,#ead7b5 22%,#c9ab80 40%,#f1e2c6 58%,#c4a378 78%,#e6d0ac);color:rgba(15,46,34,.5)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+
+/* announcement bar */
+.ann{background:var(--em);color:#fff;text-align:center;height:46px;display:grid;place-items:center;font-size:13px;font-weight:500;overflow:hidden;position:relative}
+.ann div{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.5s}
+.ann div.on{opacity:1;transform:none}
+.ann a{text-decoration:underline;text-underline-offset:3px}
+.ann b{color:var(--goldl);font-weight:600;margin-right:6px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e7e2d8}
+.hin{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:92px}
+.hl,.hr{display:flex;align-items:center;gap:20px}
+.hr{justify-content:flex-end}
+.menu-btn{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;font-stretch:115%;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:0}
+.iconb{display:grid;place-items:center;width:32px;height:32px;background:none;border:0;cursor:pointer;text-decoration:none}
+.logo{text-decoration:none;display:block;line-height:0}
+.logo img{height:76px;width:auto}
+.bigLogo{width:min(340px,62vw);height:auto;margin:0 auto 6px}
+.mono img{width:78%;height:auto}
+.flogo{width:150px;height:auto;margin-bottom:14px}
+.dlogo{height:48px;width:auto}
+
+/* hero + editorial blocks */
+.hero .ph{aspect-ratio:16/6.2;min-height:340px}
+.ed{padding-block:22px 34px}
+.ed h2{font-size:clamp(30px,3.6vw,48px)}
+.ed p{margin:10px 0 18px;font-size:14px;max-width:60em}
+.full .ph{aspect-ratio:16/8.5;min-height:380px}
+
+/* promo band */
+.promo{position:relative;color:var(--em);text-align:center}
+.promo .ph{aspect-ratio:16/5.6;min-height:420px}
+.promo .tx{position:absolute;inset:0;display:grid;place-content:center;gap:8px;padding:20px}
+.promo h2{font-size:clamp(24px,3vw,42px)}
+.promo p{font-stretch:125%;font-weight:700;text-transform:uppercase;font-size:clamp(13px,1.4vw,18px)}
+
+/* product strip */
+.strip{padding-block:22px 8px}
+.strip .top{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+.strip h2{font-size:clamp(22px,2.4vw,32px)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:38px;height:38px;border:1.5px solid var(--em);background:#fff;border-radius:4px;cursor:pointer;font-size:18px;line-height:1}
+.arrows button:hover{background:var(--em);color:#fff}
+.row4{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*14px)/4);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:20px}
+.row4::-webkit-scrollbar{display:none}
+.prod{scroll-snap-align:start;display:flex;flex-direction:column}
+.pt{position:relative;background:var(--tile);aspect-ratio:1/1.08;overflow:hidden}
+.pt .ph{position:absolute;inset:44px 18px 18px}
+.pt:hover img{transform:scale(1.04)}
+.pbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;z-index:2}
+.qs{display:flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-size:12px;font-weight:600;text-transform:uppercase}
+.qs:hover{text-decoration:underline}
+.heart{background:none;border:0;cursor:pointer;padding:0;width:22px;height:22px}
+.heart svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.6}
+.heart[aria-pressed=true] svg{fill:var(--gold);stroke:var(--gold)}
+.tagl{margin-top:12px;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--emh)}
+.prod h3{font-stretch:115%;font-weight:800;text-transform:uppercase;font-size:15px;line-height:1.2;margin-top:4px}
+.prod .st{margin-top:6px;font-size:13px}
+.prod .st s{color:var(--mute)}
+.sw{display:flex;gap:6px;margin-top:8px}
+.sw i{width:22px;height:22px;border:1px solid #cfc8bb;outline:1px solid #fff;outline-offset:-3px}
+
+/* 4-up label tiles */
+.tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:40px}
+.lt{position:relative;aspect-ratio:1/1.1;text-decoration:none;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.lt .ph{position:absolute;inset:0}
+.lt .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,26,19,.7),transparent 45%)}
+.lt:hover img{transform:scale(1.05)}
+.lt b{position:relative;z-index:1;padding:16px;font-stretch:115%;font-weight:800;text-transform:uppercase;font-size:14px}
+
+/* explore */
+.explore h2{font-size:clamp(30px,3.4vw,46px);padding-block:40px 22px}
+.ex3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ex3 a{position:relative;aspect-ratio:1/1.12;color:#fff;text-decoration:none;display:flex;align-items:flex-end;overflow:hidden}
+.ex3 .ph{position:absolute;inset:0}
+.ex3 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,26,19,.65),transparent 40%)}
+.ex3 a:hover img{transform:scale(1.05)}
+.ex3 b{position:relative;z-index:1;padding:18px;font-stretch:115%;font-weight:800;text-transform:uppercase;font-size:14px}
+
+/* booking: stark */
+.book{border-top:1.5px solid var(--line);padding-block:40px 60px}
+.book .top{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:28px}
+.book h2{font-size:clamp(30px,3.6vw,48px)}
+.bk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:1.5px solid var(--line)}
+.bk form{padding:26px;border-right:1.5px solid var(--line)}
+fieldset{border:0;padding:0;margin:0 0 24px}
+legend{font-stretch:115%;font-weight:800;text-transform:uppercase;font-size:13px;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:8px 14px;border:1.5px solid #d6d0c4;border-radius:4px;background:#fff;cursor:pointer;font-size:13px;font-weight:600;text-transform:uppercase;text-align:left}
+.chip:hover{border-color:var(--em)}
+.chip[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.chip:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.chip small{display:block;font-weight:400;text-transform:none;font-size:11px;opacity:.75}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.days .chip{flex:none;width:66px;text-align:center;padding:8px 4px}
+.days .chip b{display:block;font-size:20px;font-stretch:115%}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.times .chip{text-align:center}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:6px}
+input,select,textarea{width:100%;font:14px Archivo,sans-serif;padding:12px;border:1.5px solid #d6d0c4;border-radius:4px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--em)}
+textarea{min-height:80px;resize:vertical}
+.sum{padding:26px;background:var(--tile);align-self:stretch}
+.sum h3{font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:20px;margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #d6d0c4;font-size:13px}
+.ln span:first-child{font-weight:700;text-transform:uppercase;font-size:11px}
+.ln span:last-child{text-align:right}
+.sum .btn{margin-top:18px}
+.err{color:#a3361f;font-size:13px;margin-top:10px;min-height:1.4em}
+.small{font-size:12px;color:var(--mute);margin-top:8px}
+
+/* faq */
+.faq{border-top:1.5px solid var(--line);padding-block:40px 60px;display:grid;grid-template-columns:1fr 2fr;gap:30px}
+.faq h2{font-size:clamp(30px,3.4vw,46px)}
+details{border-bottom:1px solid #d6d0c4;padding:16px 0}
+details:first-child{border-top:1px solid #d6d0c4}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-stretch:115%;font-weight:800;text-transform:uppercase;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin-top:8px;color:var(--mute)}
+
+/* newsletter grid */
+.news{display:grid;grid-template-columns:1fr 1fr 2fr;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.news>div{border-right:1.5px solid var(--line)}
+.news>div:last-child{border-right:0}
+.mono{display:grid;place-items:center;overflow:hidden;min-height:300px}
+.mono span{font-family:Allura,cursive;font-size:clamp(150px,17vw,250px);line-height:.7;color:var(--em);transform:translateY(8%)}
+.soc{display:grid;grid-template-rows:1fr 1fr}
+.soc a{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;font-stretch:115%;font-weight:800;text-transform:uppercase;font-size:13px}
+.soc a+a{border-top:1.5px solid var(--line)}
+.soc a:hover{background:var(--em);color:#fff}
+.soc svg{width:26px;height:26px}
+.nf{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
+.nf h2{font-size:clamp(24px,2.6vw,36px)}
+.nf p{margin:8px 0 18px}
+.jf{display:flex;gap:10px}
+.jf input{flex:1}
+.cons{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:12px}
+.cons input{width:18px;height:18px;accent-color:var(--em);flex:none;padding:0}
+.jmsg{min-height:1.4em;margin-top:8px;font-weight:700;color:var(--emh)}
+
+/* footer */
+footer{padding-block:40px 0}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-bottom:40px}
+footer h4{font-stretch:115%;font-weight:800;text-transform:uppercase;font-size:13px;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:12px;text-transform:uppercase}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.legal{background:var(--gold);color:var(--ink);font-size:12px;font-weight:500;text-transform:uppercase;padding-block:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* floating */
+.float{position:fixed;right:16px;bottom:16px;z-index:45;display:flex;gap:10px;align-items:center}
+.totop{width:40px;height:40px;border:1.5px solid var(--em);background:#fff;border-radius:4px;cursor:pointer;display:grid;place-items:center;font-size:16px;opacity:0;pointer-events:none;transition:.3s}
+.totop.show{opacity:1;pointer-events:auto}
+.float .btn{min-height:44px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+
+/* drawers */
+.scrim{position:fixed;inset:0;background:rgba(11,29,21,.45);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.drawer{position:fixed;top:0;bottom:0;width:min(440px,100%);background:#fff;z-index:61;transition:transform .35s;overflow-y:auto;display:flex;flex-direction:column}
+#menuD{left:0;transform:translateX(-100%)}
+#qlD{right:0;transform:translateX(100%)}
+.m-open #menuD,.q-open #qlD{transform:none}
+.m-open .scrim,.q-open .scrim{opacity:1;pointer-events:auto}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #e7e2d8}
+.dh b{font-stretch:115%;font-weight:800;text-transform:uppercase;font-size:13px}
+.x{width:40px;height:40px;border:0;background:none;font-size:28px;cursor:pointer}
+.mnav{list-style:none;margin:0;padding:10px 20px}
+.mnav a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #eee8dc;text-decoration:none;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:17px}
+.mnav a::after{content:"›";font-weight:400}
+.mnav a:hover{color:var(--gold)}
+.mfoot{margin-top:auto;padding:20px;font-size:12px;text-transform:uppercase;display:grid;gap:8px;background:var(--tile)}
+.db{padding:20px;display:grid;gap:14px}
+.db .pt{aspect-ratio:1/1}
+.db h3{font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:24px;line-height:1.1}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:960px){
+ .row4{grid-auto-columns:calc((100% - 14px)/2.3)}
+ .tiles4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bk,.book .top,.faq{grid-template-columns:minmax(0,1fr)}
+ .bk form{border-right:0;border-bottom:1.5px solid var(--line)}
+ .news{grid-template-columns:1fr 1fr}.news .nf{grid-column:1/-1;border-top:1.5px solid var(--line)}.news>div:nth-child(2){border-right:0}
+ .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .logo img{height:52px}
+ .hl .menu-btn span,.hr .hide-s{display:none}
+ .hero .ph{aspect-ratio:4/5}.full .ph{aspect-ratio:4/5}
+ .row4{grid-auto-columns:calc((100% - 14px)/1.6)}
+ .ex3{grid-template-columns:minmax(0,1fr)}.ex3 a{aspect-ratio:1.3}
+ .f2{grid-template-columns:minmax(0,1fr)}
+ .jf{flex-direction:column}
+ .hl,.hr{gap:8px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></g></symbol>
+</svg>
+
+<div class="ann" id="ann">
+  <div class="on"><span><b>Coming soon</b>Woodlands, St. George's, Grenada · <a href="#join">Be first through the doors</a></span></div>
+  <div><span><b>Now taking requests</b><a href="#book">Makeup appointments &amp; masterclasses</a></span></div>
+  <div><span>Glimpses of products, brands &amp; discoveries: <a class="fb" href="#" target="_blank" rel="noopener">Follow on Facebook</a></span></div>
+</div>
+
+<header class="hd">
+  <div class="hin pad">
+    <div class="hl">
+      <button class="menu-btn" id="openMenu" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.8"/></svg><span>Menu</span></button>
+      <a class="iconb" href="#visit" aria-label="Location"><svg class="ico"><use href="#pin"/></svg></a>
+    </div>
+    <a class="logo" href="#top"><img src="images/logo-emerald.png" alt="The Original Muse by Réhanna Warren" width="700" height="593"></a>
+    <div class="hr">
+      <a class="iconb hide-s fb" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico"><use href="#fb"/></svg></a>
+      <a class="iconb" href="#book" aria-label="Book"><svg class="ico"><use href="#cal"/></svg></a>
+      <a class="iconb" href="#menu" aria-label="Boutique"><svg class="ico"><use href="#bag"/></svg></a>
+      <a class="iconb" href="#menu" aria-label="Wishlist" style="position:relative"><svg class="ico" style="fill:none;stroke:currentColor;stroke-width:1.7"><use href="#heart"/></svg><span id="wcount" style="position:absolute;top:0;right:-2px;font-size:10px;font-weight:800"></span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <figure class="ph" data-img="1632765866070-3fadf25d3d5b" data-alt="Glam portrait" data-w="2000"><span>Campaign photo</span></figure>
+  <div class="ed pad">
+    <h1 class="X" style="font-size:clamp(34px,4.6vw,64px)">Inspired by you.</h1>
+    <p>A beauty and lifestyle boutique, thoughtfully curated and designed to make shopping for beauty feel like an experience in itself.</p>
+    <a class="btn" href="#book">Book a glam</a>
+  </div>
+</section>
+
+<!-- PROMO BAND -->
+<section class="promo">
+  <figure class="ph satin"></figure>
+  <div class="tx"><img class="bigLogo" src="images/logo-emerald.png" alt="" aria-hidden="true"><h2 class="X">Coming soon</h2><p>Woodlands, St. George's, Grenada</p></div>
+</section>
+
+<!-- PRODUCT STRIP -->
+<section class="strip pad" id="menu">
+  <div class="top"><h2 class="X">The Muse Menu</h2><div class="arrows"><button id="pv" aria-label="Previous">‹</button><button id="nx" aria-label="Next">›</button></div></div>
+  <div class="row4" id="row"></div>
+</section>
+
+<!-- FULL-BLEED EDITORIAL -->
+<section class="full" id="masterclass">
+  <figure class="ph" data-img="1643185450492-6ba77dea00f6" data-alt="Makeup masterclass" data-w="2000"><span>Masterclass campaign photo</span></figure>
+  <div class="ed pad">
+    <h2 class="X">Learn your look. Keep it forever.</h2>
+    <p>One-on-one makeup masterclasses, because knowing how to create your own beautiful looks is a skill worth having. Beginners welcome.</p>
+    <a class="btn" href="#book" data-pick="class">Reserve a masterclass</a>
+  </div>
+</section>
+
+<!-- 4-UP OCCASIONS -->
+<section class="pad" id="occasion">
+  <div class="tiles4" id="tiles"></div>
+</section>
+
+<!-- FOUNDER EDITORIAL -->
+<section class="full" id="muse">
+  <figure class="ph" data-img="1523297736436-356615162cc8" data-alt="Réhanna Warren" data-w="2000"><span>Founder campaign photo</span></figure>
+  <div class="ed pad">
+    <h2 class="X">All under one roof.</h2>
+    <p>"I love beautiful things. But even more than that, I LOVE creating beautiful experiences. The kind that make you feel special; that make you want to come back!" From the colours and textures to the layout and product selection, Réhanna Warren has had her hands in every detail.</p>
+    <a class="btn line" href="#visit">Visit the boutique</a>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="explore" id="explore">
+  <h2 class="X pad">Explore</h2>
+  <div class="ex3">
+    <a href="#" data-quick="skin"><figure class="ph satin"><span>Skincare</span></figure><b>Skincare</b></a>
+    <a href="#" data-quick="jewel"><figure class="ph"><span>Jewellery</span></figure><b>Jewellery finds</b></a>
+    <a href="#visit" id="visit"><figure class="ph" data-img="1551723454-7565a1f5b161" data-alt="The boutique"><span>The boutique</span></figure><b>Visit: Woodlands, St. George's</b></a>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book pad" id="book" style="margin-top:40px">
+  <div class="top"><h2 class="X">Book your glam.</h2><p>Choose your service and a preferred time, then send the request to The Original Muse. Dates and times are samples until opening day.</p></div>
+  <div class="bk">
+    <form id="form" novalidate>
+      <fieldset><legend>Service</legend><div class="chips" id="pickSvc"></div></fieldset>
+      <fieldset><legend>Preferred day</legend><div class="days" id="pickDay"></div></fieldset>
+      <fieldset><legend>Preferred time</legend><div class="times" id="pickTime"></div></fieldset>
+      <fieldset style="margin:0"><legend>Your details</legend>
+        <div class="f2"><div><label for="fn">Full name</label><input id="fn" autocomplete="name"></div><div><label for="ppl">People</label><select id="ppl"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+        <div style="margin-top:14px"><label for="nt">Occasion, look or skin notes</label><textarea id="nt" placeholder="Birthday dinner, soft gold eye, sensitive skin"></textarea></div>
+      </fieldset>
+    </form>
+    <aside class="sum" aria-live="polite">
+      <h3>Your request</h3>
+      <div id="lines"></div>
+      <a class="btn full" id="go" href="#" target="_blank" rel="noopener"><svg class="ico" id="goIco"><use href="#fb"/></svg><span id="goTxt">Send request</span></a>
+      <p class="err" id="err" role="alert"></p>
+      <p class="small" id="goNote"></p>
+    </aside>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq pad" id="faq">
+  <h2 class="X">Questions.</h2>
+  <div>
+    <details open><summary>Where is The Original Muse?</summary><p>Woodlands, St. George's, Grenada.</p></details>
+    <details><summary>When are you opening?</summary><p>Very soon. Follow The Original Muse on Facebook or sign up below to hear first.</p></details>
+    <details><summary>What will I find in the boutique?</summary><p>Skincare to build routines that suit you, makeup and beauty essentials, jewellery finds, and a few carefully curated surprises shared along the way.</p></details>
+    <details><summary>Is a masterclass for beginners?</summary><p>Yes. One-on-one masterclasses are for beginners and for anyone looking to refine their skills.</p></details>
+    <details><summary>How do I book an appointment?</summary><p>Use the booking form to send your request with a preferred day and time. The Original Muse will get back to you to confirm.</p></details>
+  </div>
+</section>
+
+<!-- NEWSLETTER GRID -->
+<section class="news" id="join">
+  <div class="mono"><img src="images/logo-emerald.png" alt="The Original Muse by Réhanna Warren"></div>
+  <div class="soc">
+    <a class="fb" href="#" target="_blank" rel="noopener"><svg><use href="#fb"/></svg>Facebook</a>
+    <a href="#book"><svg><use href="#cal"/></svg>Book</a>
+  </div>
+  <div class="nf">
+    <h2 class="X">Be first through the doors</h2>
+    <p>Sign up to hear first about opening day, new brands and beautiful little discoveries.</p>
+    <form class="jf" id="jf" novalidate><label for="je" style="position:absolute;left:-9999px">Email</label><input id="je" type="email" placeholder="Email address" autocomplete="email"><button class="btn" type="submit">Sign up</button></form>
+    <label class="cons" style="text-transform:none;font-weight:400"><input type="checkbox" id="jc"><span>I'd like to receive emails from The Original Muse. I can unsubscribe at any time.</span></label>
+    <p class="jmsg" id="jmsg" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="pad"><img class="flogo" src="images/logo-emerald.png" alt="The Original Muse by Réhanna Warren"></div>
+  <div class="fcols pad">
+    <div><h4>Contact us</h4><ul><li><a class="fb" href="#" target="_blank" rel="noopener">Message us on Facebook</a></li><li><a href="#book">Booking request</a></li><li><a href="#visit">Woodlands, St. George's</a></li></ul></div>
+    <div><h4>Experiences</h4><ul><li><a href="#book" data-pick="glam">Makeup appointments</a></li><li><a href="#masterclass">Masterclasses</a></li><li><a href="#occasion">Glam by occasion</a></li></ul></div>
+    <div><h4>Boutique</h4><ul><li><a href="#" data-quick="skin">Skincare</a></li><li><a href="#" data-quick="essentials">Beauty essentials</a></li><li><a href="#" data-quick="jewel">Jewellery finds</a></li><li><a href="#" data-quick="surprise">Curated surprises</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="#muse">About Réhanna</a></li><li><a href="#faq">FAQs</a></li><li>Hours to be announced</li></ul></div>
+  </div>
+  <div class="legal pad"><span>© <span id="yr"></span> The Original Muse™ by Réhanna Warren</span><span>Demo site · Stock photos (Unsplash) and prices are placeholders</span></div>
+</footer>
+
+<div class="float"><button class="totop" id="totop" aria-label="Back to top">↑</button><a class="btn" href="#book"><svg class="ico"><use href="#cal"/></svg>Book</a></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="menuD" aria-label="Menu">
+  <div class="dh"><img class="dlogo" src="images/logo-emerald.png" alt="The Original Muse"><button class="x" data-close aria-label="Close">×</button></div>
+  <ul class="mnav">
+    <li><a href="#menu">The Muse Menu</a></li>
+    <li><a href="#book" data-pick="glam">Makeup appointments</a></li>
+    <li><a href="#masterclass">Masterclasses</a></li>
+    <li><a href="#explore">Skincare &amp; jewellery</a></li>
+    <li><a href="#occasion">Glam by occasion</a></li>
+    <li><a href="#muse">About Réhanna</a></li>
+    <li><a href="#faq">FAQs</a></li>
+  </ul>
+  <div class="mfoot"><span>📍 Woodlands, St. George's, Grenada</span><span>Coming soon</span><a class="fb u" href="#" target="_blank" rel="noopener">Follow on Facebook</a></div>
+</aside>
+<aside class="drawer" id="qlD" aria-label="Quick look">
+  <div class="dh"><b>Quick look</b><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="db" id="db"></div>
+</aside>
+
+<script>
+{
+/* ===== Settings: add the WhatsApp number (digits only, e.g. "1473XXXXXXX") to send bookings via WhatsApp.
+   Left empty, the request is copied and the Facebook page opens. ===== */
+const WA="";
+const FB="https://www.facebook.com/profile.php?id=61586238537746";
+
+const U=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w||1200}&q=70`;
+const SV=[
+ {id:"glam",n:"Professional Makeup Appointment",tag:"Book now",d:"Whether it's a special occasion, an event, or you simply feel like getting glammed up, we've got you!",st:"Price on request",img:"1586811032606-f8fd4a8f80dd",book:1},
+ {id:"class",n:"One-on-One Makeup Masterclass",tag:"Book now",d:"Learn to create your own beautiful makeup looks. Whether you're a beginner or looking to refine your skills, there's something for you.",st:"Price on request",img:"1643185450492-6ba77dea00f6",book:1},
+ {id:"skin",n:"Skincare",tag:"In store soon",d:"Thoughtfully selected products to help you build routines that work for your skin, your concerns, and your lifestyle.",st:"Opening soon",img:"",satin:1},
+ {id:"essentials",n:"Makeup & Beauty Essentials",tag:"In store soon",d:"From everyday favourites to those little beauty finds you didn't know you needed!",st:"Opening soon",img:"1596462502278-27bfdc403348",sw:["#f2d3bf","#c58a5a","#6b3f25","#a3333d"]},
+ {id:"jewel",n:"Jewellery Finds",tag:"In store soon",d:"Beautiful statement additions to your collection, thoughtful gifts, and pieces that make everyday moments feel a little more special.",st:"Opening soon",img:"",sw:["#c9a45c","#d9d9d9","#b87333"]},
+ {id:"surprise",n:"Curated Surprises",tag:"Coming soon",d:"A few other carefully curated surprises shared along the way. Because where's the fun in showing you everything at once?",st:"Opening soon",img:"1605553700670-197f0aa23709"}];
+const OCC=[["Special occasions","glam","1617551307578-7f5160d6615e"],["Events & parties","glam","1589156191108-c762ff4b96ab"],["Just because","glam","1527203561188-dae1bc1a417f"],["Gifts for her","jewel",""]];
+const SLOTS=["9:00","10:30","12:00","13:30","15:00","16:30"];
+const BOOK=SV.filter(s=>s.book);
+const st={svc:"glam",day:0,time:null};
+const fav=new Set();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ph=(id,alt,w,satin)=>id?`<figure class="ph" data-img="${id}" data-alt="${esc(alt)}" data-w="${w||900}"><span>${esc(alt)}</span></figure>`:`<figure class="ph ${satin?"satin":""}"><span>${esc(alt)}</span></figure>`;
+const findS=id=>SV.find(x=>x.id===id);
+$("yr").textContent=new Date().getFullYear();
+document.querySelectorAll(".fb").forEach(a=>a.href=FB);
+
+/* announcement rotation */
+const ann=[...$("ann").children];let ai=0;
+setInterval(()=>{ann[ai].classList.remove("on");ai=(ai+1)%ann.length;ann[ai].classList.add("on");},4500);
+
+/* product strip */
+const heart=`<svg viewBox="0 0 24 24"><use href="#heart"/></svg>`;
+$("row").innerHTML=SV.map(s=>`<article class="prod"><div class="pt"><div class="pbar"><button class="qs" data-quick="${s.id}"><svg class="ico" style="width:16px;height:16px"><use href="#bag"/></svg>Quick look</button><button class="heart" data-fav="${s.id}" aria-pressed="false" aria-label="Save ${esc(s.n)}">${heart}</button></div>${ph(s.img,s.n,700,s.satin)}</div>
+ <p class="tagl">${esc(s.tag)}</p><h3>${esc(s.n)}</h3>${s.sw?`<div class="sw">${s.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</div>`:""}<p class="st">${esc(s.st)}</p>
+ ${s.book?`<p class="st"><a class="u" href="#book" data-pick="${s.id}">Request a booking</a></p>`:`<p class="st"><a class="u" href="#join">Notify me</a></p>`}</article>`).join("");
+const row=$("row");const stepR=d=>row.scrollBy({left:d*(row.querySelector(".prod").offsetWidth+14),behavior:"smooth"});
+$("pv").onclick=()=>stepR(-1);$("nx").onclick=()=>stepR(1);
+
+/* tiles */
+$("tiles").innerHTML=OCC.map(o=>{const s=findS(o[1]);return `<a class="lt" href="${s.book?"#book":"#"}" ${s.book?`data-pick="${o[1]}"`:`data-quick="${o[1]}"`}>${ph(o[2],o[0],700,!o[2])}<b>${esc(o[0])}</b></a>`;}).join("");
+
+/* photos */
+const loadImgs=root=>root.querySelectorAll(".ph[data-img]:not([data-done])").forEach(f=>{f.dataset.done=1;const i=new Image();i.alt=f.dataset.alt||"";i.loading="lazy";i.decoding="async";i.addEventListener("error",()=>i.remove());i.src=U(f.dataset.img,f.dataset.w||1200);f.appendChild(i);});
+loadImgs(document);
+
+/* favourites */
+document.addEventListener("click",e=>{const h=e.target.closest("[data-fav]");if(!h)return;e.preventDefault();
+ const id=h.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);
+ document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",fav.has(id)));
+ $("wcount").textContent=fav.size||"";});
+
+/* booking */
+const days=[];const d0=new Date();d0.setHours(0,0,0,0);
+for(let k=1;days.length<14&&k<30;k++){const d=new Date(d0);d.setDate(d0.getDate()+k);if(d.getDay()!==1)days.push(d);}
+const seed=n=>{let s=n%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647;};
+const taken=d=>{const r=seed(d.getDate()*31+d.getMonth()*7+3);return SLOTS.filter(t=>{const hr=parseInt(t);if(d.getDay()===0&&hr>=13)return true;return r()<(d.getDay()===6?.5:.25);});};
+const fmtT=t=>{let[h,m]=t.split(":").map(Number);const ap=h>=12?"pm":"am";h=h%12||12;return `${h}:${String(m).padStart(2,"0")}${ap}`;};
+const wd=d=>d.toLocaleDateString("en-US",{weekday:"short"});
+const longD=d=>d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+const msgText=()=>{const s=findS(st.svc),n=+$("ppl").value,name=$("fn").value.trim(),notes=$("nt").value.trim();
+ return ["Hi! I'd like to request a booking at The Original Muse.","",`Service: ${s.n}`,n>1?`People: ${n}`:"",
+  st.time?`Preferred date: ${longD(days[st.day])}`:"",st.time?`Preferred time: ${fmtT(st.time)}`:"",
+  name?`Name: ${name}`:"",notes?`Notes: ${notes}`:""].filter((l,i)=>l||i===1).join("\n");};
+const sendUrl=t=>WA?`https://wa.me/${WA}?text=${encodeURIComponent(t)}`:FB;
+if(WA){$("goIco").innerHTML='<use href="#wa"/>';$("goTxt").textContent="Send on WhatsApp";$("goNote").textContent="Opens WhatsApp with your request filled in. Nothing is charged here.";}
+else{$("goTxt").textContent="Send on Facebook";$("goNote").textContent="Your request is copied for you. The Facebook page opens; tap Message and paste it in. Nothing is charged here.";}
+const render=()=>{
+ $("pickSvc").innerHTML=BOOK.map(s=>`<button type="button" class="chip" aria-pressed="${st.svc===s.id}" data-s="${s.id}">${esc(s.n)}<small>Price on request</small></button>`).join("");
+ $("pickDay").innerHTML=days.map((d,i)=>`<button type="button" class="chip" aria-pressed="${st.day===i}" data-d="${i}"><small>${wd(d)}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-US",{month:"short"})}</small></button>`).join("");
+ const tk=taken(days[st.day]);if(st.time&&tk.includes(st.time))st.time=null;
+ $("pickTime").innerHTML=SLOTS.map(t=>`<button type="button" class="chip" ${tk.includes(t)?"disabled":""} aria-pressed="${st.time===t}" data-t="${t}">${fmtT(t)}</button>`).join("");
+ const s=findS(st.svc),n=+$("ppl").value;
+ $("lines").innerHTML=[["Service",s.n+(n>1?" × "+n:"")],["When",st.time?`${wd(days[st.day])} ${days[st.day].getDate()}, ${fmtT(st.time)}`:"Pick a time"],["Where","Woodlands, St. George's"],["Price","On request"]]
+  .map(r=>`<div class="ln"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("");
+ $("go").href=sendUrl(msgText());};
+render();
+const form=$("form");
+form.addEventListener("click",e=>{const b=e.target.closest("button.chip");if(!b||b.disabled)return;
+ if(b.dataset.s)st.svc=b.dataset.s;else if(b.dataset.d){st.day=+b.dataset.d;st.time=null;}else if(b.dataset.t)st.time=b.dataset.t;
+ $("err").textContent="";render();});
+["ppl","fn","nt"].forEach(id=>$(id).addEventListener("input",render));
+form.addEventListener("submit",e=>e.preventDefault());
+$("go").addEventListener("click",e=>{const miss=[];if(!st.time)miss.push("a time");if(!$("fn").value.trim())miss.push("your name");
+ if(miss.length){e.preventDefault();$("err").textContent="Please add "+miss.join(" and ")+" first.";return;}
+ if(!WA){try{navigator.clipboard.writeText(msgText());$("err").textContent="Request copied. Paste it into a Facebook message.";}catch(_){}}});
+
+/* drawers */
+const B=document.body;let lastFocus=null;
+const closeAll=()=>{B.classList.remove("m-open","q-open","lock");if(lastFocus)lastFocus.focus({preventScroll:true});};
+$("openMenu").onclick=()=>{lastFocus=document.activeElement;B.classList.add("m-open","lock");};
+$("menuD").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>B.classList.remove("m-open","lock")));
+const openQ=id=>{const s=findS(id);lastFocus=document.activeElement;if(s.book){st.svc=id;render();}
+ $("db").innerHTML=`<div class="pt"><div class="pbar"><span class="tagl" style="margin:0">${esc(s.tag)}</span><button class="heart" data-fav="${s.id}" aria-pressed="${fav.has(s.id)}" aria-label="Save">${heart}</button></div>${ph(s.img,s.n,900,s.satin)}</div>
+ <h3>${esc(s.n)}</h3><p class="st">${esc(s.st)}</p><p style="color:var(--mute)">${esc(s.d)}</p>
+ ${s.book?`<a class="btn full" href="#book" id="qgo">Choose a day and time</a>`:`<a class="btn full" href="#join" id="qgo">Notify me when it's in store</a>`}
+ <a class="btn line full" href="${FB}" target="_blank" rel="noopener"><svg class="ico"><use href="#fb"/></svg>See glimpses on Facebook</a>`;
+ loadImgs($("db"));$("qgo").addEventListener("click",()=>B.classList.remove("q-open","lock"));
+ B.classList.add("q-open","lock");$("qlD").querySelector(".x").focus();};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeAll);$("scrim").onclick=closeAll;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();});
+document.addEventListener("click",e=>{
+ const q=e.target.closest("[data-quick]");if(q){e.preventDefault();openQ(q.dataset.quick);return;}
+ const a=e.target.closest("[data-pick]");if(a){st.svc=a.dataset.pick;render();}});
+
+/* back to top */
+const tt=$("totop");addEventListener("scroll",()=>tt.classList.toggle("show",scrollY>900));tt.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+
+/* newsletter */
+$("jf").addEventListener("submit",e=>{e.preventDefault();const v=$("je").value.trim();
+ $("jmsg").textContent=!/^\S+@\S+\.\S+$/.test(v)?"Please enter a valid email.":!$("jc").checked?"Please tick the box to confirm.":"You're on the list, muse.";});
+}
+</script>
+</body>
+</html>
