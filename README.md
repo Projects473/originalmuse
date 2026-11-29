@@ -1,16 +1,20 @@
 # The Original Muse™ by Réhanna Warren
 
-Concept website for **The Original Muse**, a beauty and lifestyle boutique coming soon to Woodlands, St. George's, Grenada. It is one self-contained `index.html` file with no build step.
+Website for **The Original Muse**, a beauty and lifestyle boutique in Woodlands, St. George's, Grenada.
+
+Live demo: https://projects473.github.io/originalmuse/
+
+ It is one self-contained `index.html` file with no build step.
 
 Designed and built by **Savvy Tech** (ghosten@savvytechllc.net).
 
 ## Publish on GitHub Pages
 
-1. Create a new repository on GitHub named `the-original-muse`.
+1. Create a new repository on GitHub named `originalmuse`.
 2. Upload `index.html`, this `README.md` and the `images/` folder (with `logo-emerald.png` and `logo-cream.png`) to the repository's main branch.
 3. Open **Settings > Pages**.
 4. Under **Build and deployment**, set **Source** to *Deploy from a branch*, choose `main` and `/ (root)`, then **Save**.
-5. After a minute or two the site is live at `https://<your-username>.github.io/the-original-muse/`.
+5. After a minute or two the site is live at `https://<your-username>.github.io/originalmuse/`.
 
 ## What's on the page
 
@@ -36,6 +40,6 @@ Every booking button then opens WhatsApp with the request filled in.
 ## Before launch
 
 - Replace the stock photos with The Original Muse's own photography. Photos are free images from [Unsplash](https://unsplash.com/license), loaded from `images.unsplash.com`. To use your own, add them to an `images/` folder and change the image addresses in the file.
-- Add opening hours, the WhatsApp number and the opening date.
+- Add opening hours and the WhatsApp number.
 - Prices show as "Price on request" until they are confirmed.
 - The email sign-up form is a demo; connect it to a mailing service (for example Mailchimp) before launch.
